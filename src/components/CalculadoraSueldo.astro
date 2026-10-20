@@ -5,6 +5,11 @@
  */
 import { EJERCICIO_ACTUAL } from '../engine';
 
+interface Props {
+  /** Bruto anual que aparece precargado. */
+  brutoInicial?: number;
+}
+const { brutoInicial = 30000 } = Astro.props;
 const ejercicio = EJERCICIO_ACTUAL;
 const grupos = [
   [1, 'Ingenieros y licenciados'],
@@ -26,7 +31,7 @@ const grupos = [
     <div class="field field-hero">
       <label class="field-label" for="bruto">Salario bruto anual</label>
       <div class="input-money">
-        <input id="bruto" name="bruto" class="input" type="number" inputmode="decimal" min="0" step="100" value="30000" required />
+        <input id="bruto" name="bruto" class="input" type="number" inputmode="decimal" min="0" step="100" value={brutoInicial} required />
         <span aria-hidden="true">€</span>
       </div>
     </div>

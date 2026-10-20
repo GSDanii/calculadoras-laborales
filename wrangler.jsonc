@@ -4,6 +4,10 @@
   "name": "calculadoras-laborales",
   "compatibility_date": "2026-10-01",
   "assets": {
-    "directory": "./dist"
-  }
+    "directory": "./dist",
+    // Sirve dist/404.html con estado 404 para las rutas que no existen.
+    "not_found_handling": "404-page"
+  },
+  // Necesario para que `wrangler preview` cree las previsualizaciones de ramas (p. ej. dev).
+  "previews": {}
 }

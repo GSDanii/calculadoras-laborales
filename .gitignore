@@ -5,8 +5,9 @@ dist/
 .env
 .env.*
 
-# Local tooling
+# Local tooling y notas de trabajo (no se versionan)
 .claude/
+docs/planes/
 
 # Cloudflare
 .wrangler/

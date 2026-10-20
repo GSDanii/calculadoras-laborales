@@ -6,11 +6,26 @@ import { EJERCICIO_ACTUAL } from '../engine';
 interface Props {
   title: string;
   description: string;
+  /** Objetos schema.org que se publican como JSON-LD. */
+  jsonLd?: Record<string, unknown>[];
+  /** false para páginas que no deben indexarse (p. ej. la 404). */
+  indexable?: boolean;
 }
-const { title, description } = Astro.props;
+const { title, description, jsonLd = [], indexable = true } = Astro.props;
 
 const MARCA = 'nominalab';
 const tituloCompleto = `${title} · ${MARCA}`;
+const site = Astro.site ?? new URL('https://nominalab.es');
+const canonical = new URL(Astro.url.pathname, site).href;
+const imagenOg = new URL('/og.png', site).href;
+
+const sitioWeb = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: MARCA,
+  url: site.href,
+  inLanguage: 'es-ES',
+};
 
 // Solo páginas que existen: los enlaces vacíos perjudican al SEO.
 const menu = [{ href: '/sueldo-neto/', label: 'Sueldo neto' }];
@@ -22,10 +37,26 @@ const ruta = Astro.url.pathname;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
     <meta name="description" content={description} />
+    {indexable ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#090b10" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>{tituloCompleto}</title>
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={MARCA} />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imagenOg} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${MARCA}: calculadoras laborales gratuitas`} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {indexable && [sitioWeb, ...jsonLd].map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
   </head>
   <body>
     <div class="glow" aria-hidden="true"></div>

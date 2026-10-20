@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import { formatearFecha } from '../engine';
+import { REVISION_LEGAL, TITULAR } from '../lib/titular';
+---
+
+<Base title="Política de cookies" description={`Política de cookies de ${TITULAR.sitio}.`} indexable={false}>
+  <article class="section prose legal">
+    <h1>Política de cookies</h1>
+    <p class="muted">Última revisión: {formatearFecha(REVISION_LEGAL)}</p>
+
+    <h2>¿Qué son las cookies?</h2>
+    <p>
+      Son pequeños archivos que una web guarda en tu navegador para recordar información entre visitas, por
+      ejemplo tus preferencias o datos para estadísticas y publicidad.
+    </p>
+
+    <h2>Cookies que usa esta web</h2>
+    <p>
+      {TITULAR.sitio} <strong>no utiliza cookies propias ni de terceros con fines analíticos, de
+      personalización o publicitarios.</strong> Las estadísticas de visitas se obtienen con Cloudflare Web
+      Analytics, que no usa cookies.
+    </p>
+    <p>
+      Cloudflare, el proveedor que sirve la web, puede instalar cookies técnicas estrictamente necesarias para
+      la seguridad del sitio (por ejemplo, para distinguir el tráfico legítimo de los bots). Estas cookies
+      están exentas del deber de consentimiento según el artículo 22.2 de la LSSI.
+    </p>
+
+    <h2>Cómo gestionar las cookies</h2>
+    <p>
+      Puedes ver y borrar las cookies desde la configuración de tu navegador. Bloquear las cookies técnicas
+      puede impedir que algunas partes de la web funcionen correctamente.
+    </p>
+
+    <h2>Cambios</h2>
+    <p>
+      Si en el futuro se incorporan cookies que requieran tu consentimiento, como las de publicidad, esta
+      política se actualizará y se te pedirá permiso antes de instalarlas.
+    </p>
+  </article>
+</Base>

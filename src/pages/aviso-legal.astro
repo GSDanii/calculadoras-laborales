@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import { formatearFecha } from '../engine';
+import { REVISION_LEGAL, TITULAR, pendiente } from '../lib/titular';
+---
+
+<Base title="Aviso legal" description={`Aviso legal y condiciones de uso de ${TITULAR.sitio}.`} indexable={false}>
+  <article class="section prose legal">
+    <h1>Aviso legal</h1>
+    <p class="muted">Última revisión: {formatearFecha(REVISION_LEGAL)}</p>
+
+    <h2>Titular de la web</h2>
+    <p>
+      En cumplimiento del artículo 10 de la Ley 34/2002, de servicios de la sociedad de la información y de
+      comercio electrónico (LSSI), se informa de los datos del titular de {TITULAR.sitio}:
+    </p>
+    <ul>
+      <li><strong>Titular:</strong> {TITULAR.nombre}</li>
+      <li><strong>NIF:</strong> {pendiente(TITULAR.nif)}</li>
+      <li><strong>Domicilio:</strong> {pendiente(TITULAR.domicilio)}</li>
+      <li><strong>Correo electrónico:</strong> {pendiente(TITULAR.email)}</li>
+    </ul>
+
+    <h2>Objeto</h2>
+    <p>
+      {TITULAR.sitio} ofrece de forma gratuita calculadoras laborales, como la de sueldo neto, e información
+      relacionada con la nómina, las cotizaciones a la Seguridad Social y la retención de IRPF. La web es
+      independiente y no tiene relación con la Agencia Tributaria, la Seguridad Social ni ningún otro
+      organismo público.
+    </p>
+
+    <h2>Carácter orientativo de los cálculos</h2>
+    <p>
+      Los resultados se calculan a partir de la normativa publicada y de los datos que introduce el usuario, y
+      tienen carácter exclusivamente orientativo. No constituyen asesoramiento fiscal, laboral ni de ningún
+      otro tipo, y pueden no coincidir con la nómina real por circunstancias que la calculadora no recoge
+      (regularizaciones, conceptos exentos, convenios, retenciones voluntarias, etc.). Para decisiones con
+      consecuencias económicas o legales, consulta con un profesional.
+    </p>
+    <p>
+      El titular procura mantener los cálculos y la información actualizados y correctos, pero no garantiza
+      la ausencia de errores ni se hace responsable de los daños que pudieran derivarse del uso de la
+      información o de los resultados de la web.
+    </p>
+
+    <h2>Condiciones de uso</h2>
+    <p>
+      El uso de la web es libre y gratuito y no requiere registro. El usuario se compromete a hacer un uso
+      adecuado de los contenidos y a no emplearlos para actividades ilícitas o que puedan dañar la web o a
+      terceros.
+    </p>
+
+    <h2>Propiedad intelectual</h2>
+    <p>
+      Los textos, el diseño y el código de la web son titularidad de {TITULAR.nombre}, salvo los elementos de
+      terceros que se indiquen. Los datos normativos (tipos, bases, escalas) proceden de fuentes oficiales
+      públicas. No se permite la reproducción total o parcial de los contenidos con fines comerciales sin
+      autorización.
+    </p>
+
+    <h2>Enlaces</h2>
+    <p>
+      La web puede incluir enlaces a sitios de terceros, como la Agencia Tributaria o el BOE. El titular no se
+      responsabiliza de sus contenidos ni de sus políticas.
+    </p>
+
+    <h2>Legislación aplicable</h2>
+    <p>Este aviso legal se rige por la legislación española.</p>
+
+    <p>
+      Consulta también la <a href="/privacidad/">política de privacidad</a> y la <a href="/cookies/">política de cookies</a>.
+    </p>
+  </article>
+</Base>

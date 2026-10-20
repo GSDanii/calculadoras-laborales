@@ -648,3 +648,35 @@ a.card:hover {
 .nav-salarios .nav-centro {
   flex-basis: 100%;
 }
+
+/* ---------- Páginas legales y pie ---------- */
+
+.foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 12px;
+}
+.foot-links a {
+  color: var(--text-2);
+}
+.legal {
+  max-width: 760px;
+  padding-top: 40px;
+}
+.legal h1 {
+  margin: 0 0 6px;
+  font-size: clamp(2rem, 6vw, 2.6rem);
+}
+.legal h2 {
+  margin: 32px 0 10px;
+  font-size: 1.2rem;
+  letter-spacing: -0.01em;
+}
+.legal ul {
+  margin: 0 0 16px;
+  padding-left: 20px;
+}
+.legal li {
+  margin-bottom: 6px;
+}

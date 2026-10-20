@@ -9,7 +9,8 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [
     sitemap({
-      filter: (url) => !url.endsWith('/404/'),
+      // Fuera del sitemap: la 404 y las páginas legales (no se posicionan).
+      filter: (url) => !/\/(404|aviso-legal|privacidad|cookies)\/$/.test(url),
     }),
   ],
 });

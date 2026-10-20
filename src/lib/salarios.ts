@@ -1,11 +1,15 @@
 import { EJERCICIO_ACTUAL, obtenerParametros } from '../engine';
 
-/** Salarios brutos con página propia: 14.000-60.000 de 1.000 en 1.000, 65.000-100.000 de 5.000 en 5.000 y el SMI. */
+/**
+ * Salarios brutos con página propia: el SMI, de ahí a 60.000 de 1.000 en 1.000 y de 65.000 a 100.000
+ * de 5.000 en 5.000. No se generan páginas por debajo del SMI: serían jornadas parciales y el motor aún
+ * no las calcula (aplicaría la base mínima de cotización de jornada completa).
+ */
 export function salariosPorPagina(ejercicio: number = EJERCICIO_ACTUAL): number[] {
-  const lista = new Set<number>();
-  for (let b = 14000; b <= 60000; b += 1000) lista.add(b);
+  const smi = Math.round(obtenerParametros(ejercicio).smi.anual);
+  const lista = new Set<number>([smi]);
+  for (let b = Math.ceil(smi / 1000) * 1000; b <= 60000; b += 1000) lista.add(b);
   for (let b = 65000; b <= 100000; b += 5000) lista.add(b);
-  lista.add(Math.round(obtenerParametros(ejercicio).smi.anual));
   return [...lista].sort((a, b) => a - b);
 }
 

@@ -1,6 +1,6 @@
 # Plan: páginas de sueldo neto por salario
 
-Fecha: 2026-10-20 · Rama: `dev` · Estado: listo para ejecutar
+Fecha: 2026-10-20 · Rama: `dev` · Estado: ejecutado (con la corrección de abajo)
 
 ## Objetivo
 
@@ -140,3 +140,12 @@ Añadir `tests/salarios.test.ts` a la configuración de Vitest si el `include` a
 
 Commit en `dev` (sin push) con un mensaje que resuma el cambio, y un informe breve: archivos tocados,
 resultado de cada criterio de aceptación y cualquier desviación del plan con su motivo.
+
+## Corrección tras la revisión (2026-10-20)
+
+La decisión 5 era errónea: por debajo del SMI el motor aplica la base mínima de cotización de jornada
+completa (1.424,40 €/mes en el grupo 5), así que en esas páginas la Seguridad Social salía inflada
+(p. ej. 1.111,08 € en lugar de ~910 € a 14.000 €) y el neto, unos 200 € por debajo del real. Se
+retiran las páginas por debajo del SMI: la lista empieza en el SMI y sigue en 18.000 €, **52 páginas**
+en 2026 (55 en el build con las 3 existentes). Se elimina el aviso SMI. Las páginas por debajo del SMI
+volverán cuando el motor soporte jornada parcial (tarea aparte).

@@ -4,15 +4,19 @@ import { rutaSalario, salarioDesdeSlug, salariosPorPagina, vecinos } from '../sr
 describe('salariosPorPagina', () => {
   const lista = salariosPorPagina(2026);
 
-  it('tiene 56 elementos, ordenados y sin duplicados', () => {
-    expect(lista).toHaveLength(56);
+  it('tiene 52 elementos, ordenados y sin duplicados', () => {
+    expect(lista).toHaveLength(52);
     expect(lista).toEqual([...new Set(lista)].sort((a, b) => a - b));
   });
 
-  it('empieza en 14.000, termina en 100.000 e incluye el SMI', () => {
-    expect(lista[0]).toBe(14000);
+  it('empieza en el SMI, sigue en 18.000 y termina en 100.000', () => {
+    expect(lista[0]).toBe(17094);
+    expect(lista[1]).toBe(18000);
     expect(lista.at(-1)).toBe(100000);
-    expect(lista).toContain(17094);
+  });
+
+  it('no incluye salarios por debajo del SMI (jornada parcial, aún no soportada)', () => {
+    expect(lista.every((b) => b >= 17094)).toBe(true);
   });
 });
 

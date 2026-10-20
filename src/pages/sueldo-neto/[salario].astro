@@ -37,7 +37,6 @@ const base = calcularSueldoNeto({ brutoAnual: bruto, ...supuesto });
 const base14 = calcularSueldoNeto({ brutoAnual: bruto, ...supuesto, pagas: 14 });
 const tipoSs = pct(tipoTrabajador(p, 'indefinido') * 100);
 const ssMensual = base.cotizaciones.totalAnual / 12;
-const bajoSmi = bruto < p.smi.anual;
 
 const variantes: { situacion: string; datos: Omit<DatosTrabajador, 'brutoAnual'> }[] = [
   { situacion: 'Soltero/a sin hijos', datos: supuesto },
@@ -109,14 +108,6 @@ const { anterior, siguiente } = vecinos(bruto, salariosPorPagina());
       persona soltera, sin hijos y con contrato indefinido.
     </p>
   </section>
-
-  {bajoSmi && (
-    <div class="note">
-      A jornada completa no se puede cobrar menos que el salario mínimo interprofesional ({eur(p.smi.anual, 0)}
-      al año en {ejercicio}). El cálculo supone jornada completa; es lo habitual cuando este bruto corresponde
-      a una jornada parcial.
-    </div>
-  )}
 
   <section class="section prose">
     <h2>Del bruto al neto</h2>

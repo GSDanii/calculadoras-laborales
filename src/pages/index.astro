@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Calculadoras laborales 2026"
+  description="Calculadoras gratuitas de nómina: sueldo neto y retención de IRPF 2026."
+>
+  <h1>Calculadoras laborales 2026</h1>
+  <p class="lead">Herramientas gratuitas para entender tu nómina. Los cálculos se hacen en tu navegador.</p>
+  <ul class="tools">
+    <li>
+      <a href="/sueldo-neto/">
+        <strong>Calculadora de sueldo neto</strong>
+        <span>Del bruto anual al neto mensual: Seguridad Social y retención de IRPF.</span>
+      </a>
+    </li>
+  </ul>
+</Base>
+
+<style>
+  .lead {
+    color: var(--muted);
+  }
+  .tools {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+  }
+  .tools a {
+    display: block;
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    text-decoration: none;
+    color: var(--text);
+  }
+  .tools a:hover {
+    border-color: var(--accent);
+  }
+  .tools span {
+    display: block;
+    color: var(--muted);
+  }
+</style>

@@ -1,0 +1,118 @@
+{
+  "ejercicio": 2026,
+  "fuentes": {
+    "seguridadSocial": "Orden PJC/297/2026, de 30 de marzo",
+    "smi": "RD 126/2026",
+    "retenciones": "AEAT, Algoritmo de retenciones 2026 (a partir de 10 de septiembre)",
+    "deduccionSmi": "DA 61.ª LIRPF, RDL 5/2026"
+  },
+  "seguridadSocial": {
+    "tiposTrabajador": {
+      "contingenciasComunes": 0.047,
+      "desempleoIndefinido": 0.0155,
+      "desempleoTemporal": 0.016,
+      "formacionProfesional": 0.001,
+      "mei": 0.0015,
+      "horasExtraNormales": 0.047,
+      "horasExtraFuerzaMayor": 0.02
+    },
+    "baseMaximaMensual": 5101.2,
+    "basesMinimasMensuales": {
+      "1": 1989.3,
+      "2": 1649.7,
+      "3": 1435.2,
+      "4": 1424.4,
+      "5": 1424.4,
+      "6": 1424.4,
+      "7": 1424.4,
+      "8": 1424.4,
+      "9": 1424.4,
+      "10": 1424.4,
+      "11": 1424.4
+    },
+    "_notaBasesMinimas": "Grupos 8-11 cotizan por días (47,48 €/día); aquí se expresa como mes de 30 días.",
+    "solidaridadTrabajador": [
+      { "hasta": 5611.32, "tipo": 0.0019 },
+      { "hasta": 7651.8, "tipo": 0.0021 },
+      { "hasta": null, "tipo": 0.0024 }
+    ]
+  },
+  "smi": {
+    "mensual": 1221,
+    "pagas": 14,
+    "anual": 17094
+  },
+  "irpf": {
+    "gastos": {
+      "general": 2000,
+      "movilidadGeografica": 2000,
+      "discapacidadActivo33a65": 3500,
+      "discapacidadActivoGrave": 7750
+    },
+    "reduccionArt20": {
+      "maxima": 7302,
+      "umbral1": 14852,
+      "umbral2": 17673.52,
+      "umbral3": 19747.5,
+      "pendiente1": 1.75,
+      "valorTramo2": 2364.34,
+      "pendiente2": 1.14
+    },
+    "reducciones": {
+      "pensionista": 600,
+      "masDeDosDescendientes": 600,
+      "desempleado": 1200
+    },
+    "minimos": {
+      "contribuyente": 5550,
+      "contribuyenteMayor64": 1150,
+      "contribuyenteMayor74": 1400,
+      "descendientes": [2400, 2700, 4000, 4500],
+      "descendienteEdadMaxima": 25,
+      "descendienteMenorDe3": 2800,
+      "descendienteMenorDe3AnioPosterior": 2023,
+      "ascendienteMayor64": 1150,
+      "ascendienteMayor74": 1400,
+      "discapacidad33a65": 3000,
+      "discapacidad65": 9000,
+      "gastosAsistencia": 3000,
+      "incrementoAnualidades": 1980
+    },
+    "limitesExcluyentes": {
+      "1": [null, 17644, 18694],
+      "2": [17197, 18130, 19262],
+      "3": [15876, 16342, 16867]
+    },
+    "limiteCuota": {
+      "retribucionMaxima": 35200,
+      "porcentaje": 0.43
+    },
+    "escala": [
+      { "desde": 0, "cuota": 0, "tipo": 0.19 },
+      { "desde": 12450, "cuota": 2365.5, "tipo": 0.24 },
+      { "desde": 20200, "cuota": 4225.5, "tipo": 0.3 },
+      { "desde": 35200, "cuota": 8725.5, "tipo": 0.37 },
+      { "desde": 60000, "cuota": 17901.5, "tipo": 0.45 },
+      { "desde": 300000, "cuota": 125901.5, "tipo": 0.47 }
+    ],
+    "ceutaMelillaLaPalma": {
+      "factorCuota": 0.4,
+      "tipoMinimoContratoInferiorAnio": 0.8,
+      "tipoMinimoRelacionEspecial": 6
+    },
+    "tiposMinimos": {
+      "contratoInferiorAnio": 2,
+      "relacionEspecial": 15
+    },
+    "prestamoVivienda": {
+      "retribucionMaxima": 33007.2,
+      "porcentaje": 0.02
+    }
+  },
+  "deduccionSmi": {
+    "importeMaximo": 590.89,
+    "rendimientosHastaMaximo": 17094,
+    "rendimientosHastaCero": 20048.45,
+    "otrasRentasMaximas": 6500
+  }
+}

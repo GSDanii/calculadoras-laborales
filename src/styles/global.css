@@ -528,3 +528,89 @@ a.card:hover {
     transition: none;
   }
 }
+
+/* ---------- Contenido: tablas de datos y preguntas frecuentes ---------- */
+
+.prose p {
+  margin: 0 0 16px;
+}
+.table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+}
+.data {
+  width: 100%;
+  max-width: 560px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+}
+.data th,
+.data td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  font-weight: 500;
+}
+.data td {
+  text-align: right;
+  white-space: nowrap;
+}
+.data tr:last-child th,
+.data tr:last-child td {
+  border-bottom: 0;
+}
+.data .total th,
+.data .total td {
+  font-weight: 800;
+  color: var(--a2);
+}
+.prose .data {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+}
+.data-wide {
+  max-width: none;
+  min-width: 560px;
+}
+.data-wide thead th {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+}
+.data-wide thead th:first-child {
+  text-align: left;
+}
+.data-wide tbody th {
+  white-space: nowrap;
+}
+.faq {
+  display: grid;
+  gap: 10px;
+  max-width: 820px;
+}
+.faq details {
+  padding: 16px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+.faq summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.faq details[open] summary {
+  margin-bottom: 10px;
+}
+.faq p {
+  margin: 0;
+  color: var(--text-2);
+}

@@ -1,15 +1,105 @@
 ---
 import Base from '../layouts/Base.astro';
 import CalculadoraSueldo from '../components/CalculadoraSueldo.astro';
-import { EJERCICIO_ACTUAL, formatearFecha, obtenerParametros } from '../engine';
+import {
+  EJERCICIO_ACTUAL,
+  calcularSueldoNeto,
+  formatearFecha,
+  obtenerParametros,
+  tipoTrabajador,
+} from '../engine';
 
 const ejercicio = EJERCICIO_ACTUAL;
-const vigencia = formatearFecha(obtenerParametros().vigencia.desde);
+const p = obtenerParametros();
+const vigencia = formatearFecha(p.vigencia.desde);
+
+// Todas las cifras de la página salen del motor, para que se actualicen con cada ejercicio.
+const eur = (x: number, decimales = 2) =>
+  new Intl.NumberFormat('es-ES', {
+    style: 'currency',
+    currency: 'EUR',
+    useGrouping: 'always',
+    minimumFractionDigits: decimales,
+    maximumFractionDigits: decimales,
+  }).format(x);
+const pct = (x: number) =>
+  `${x.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} %`;
+
+const tipoIndefinido = pct(tipoTrabajador(p, 'indefinido') * 100);
+const tipoTemporal = pct(tipoTrabajador(p, 'temporal') * 100);
+const anioNacimiento = ejercicio - 35;
+const supuesto = { anioNacimiento, situacionFamiliar: 3, modalidadContrato: 'indefinido', grupoCotizacion: 5 } as const;
+
+const ejemplo = calcularSueldoNeto({ brutoAnual: 30000, ...supuesto });
+const ejemplo14 = calcularSueldoNeto({ brutoAnual: 30000, ...supuesto, pagas: 14 });
+const smi = calcularSueldoNeto({ brutoAnual: p.smi.anual, ...supuesto });
+
+// Empieza en el SMI: por debajo no es un salario realista a jornada completa.
+const salarios = [p.smi.anual, 18000, 20000, 22000, 25000, 28000, 30000, 35000, 40000, 45000, 50000, 60000];
+const tabla = salarios.map((bruto) => {
+  const r = calcularSueldoNeto({ brutoAnual: bruto, ...supuesto });
+  return { bruto, netoAnual: r.netoAnual, mes12: r.netoMensual, mes14: r.netoAnual / 14, tipo: r.retencion.tipo };
+});
+
+const faqs: { pregunta: string; respuesta: string }[] = [
+  {
+    pregunta: `¿Cuánto es 30.000 € brutos al año en neto en ${ejercicio}?`,
+    respuesta: `Para una persona soltera, sin hijos, de 35 años y con contrato indefinido, 30.000 € brutos anuales son unos ${eur(ejemplo.netoAnual)} netos al año: ${eur(ejemplo.netoMensual)} al mes en 12 pagas o ${eur(ejemplo14.netoMensual)} en 14 pagas. Se descuentan ${eur(ejemplo.cotizaciones.totalAnual)} de Seguridad Social y ${eur(ejemplo.retencion.importe)} de IRPF (tipo de retención del ${pct(ejemplo.retencion.tipo)}).`,
+  },
+  {
+    pregunta: '¿Qué diferencia hay entre cobrar en 12 o en 14 pagas?',
+    respuesta: 'El neto anual es el mismo. Con 14 pagas cobras menos cada mes, pero recibes dos pagas extra (normalmente en junio y diciembre). Con 12 pagas, las extras se reparten entre todas las mensualidades.',
+  },
+  {
+    pregunta: '¿Cuánto se paga a la Seguridad Social?',
+    respuesta: `El trabajador cotiza un ${tipoIndefinido} de su base de cotización con contrato indefinido y un ${tipoTemporal} con contrato temporal. La base es el salario mensual con las pagas extra prorrateadas, con un mínimo según el grupo de cotización y un máximo de ${eur(p.seguridadSocial.baseMaximaMensual)} al mes en ${ejercicio}. Por encima de esa base máxima se paga además una pequeña cotización de solidaridad.`,
+  },
+  {
+    pregunta: '¿La retención de IRPF depende de la comunidad autónoma?',
+    respuesta: 'No. La retención que aplica tu empresa se calcula con un algoritmo único de la Agencia Tributaria para todo el territorio común. La comunidad autónoma sí influye en el IRPF definitivo, que se calcula en la declaración de la renta. País Vasco y Navarra tienen sus propias tablas y no están incluidos en esta calculadora.',
+  },
+  {
+    pregunta: '¿Por qué mi nómina no coincide exactamente con la calculadora?',
+    respuesta: 'Puede haber diferencias por varios motivos: regularizaciones del tipo de retención a lo largo del año, horas extra, pagas extra no prorrateadas, conceptos exentos (dietas, seguro médico…), complementos variables o que hayas pedido a tu empresa una retención mayor. La calculadora da el resultado para un año completo con los datos que introduces.',
+  },
+  {
+    pregunta: `Si cobro el salario mínimo, ¿me retienen IRPF en ${ejercicio}?`,
+    respuesta: `Con el SMI de ${ejercicio} (${eur(p.smi.anual, 0)} al año) la retención es del ${pct(smi.retencion.tipo)} para una persona soltera sin hijos. Esa retención se puede recuperar en la declaración de la renta gracias a la deducción para perceptores del SMI, de hasta ${eur(p.deduccionSmi.importeMaximo)}.`,
+  },
+  {
+    pregunta: '¿Qué es el tipo de retención?',
+    respuesta: 'Es el porcentaje de tu salario bruto que la empresa ingresa cada mes a Hacienda como pago a cuenta del IRPF. Depende de tu salario, tu situación familiar, tus hijos y otros datos que comunicas a la empresa en el modelo 145.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: `Calculadora de sueldo neto ${ejercicio}`,
+    url: 'https://nominalab.es/sueldo-neto/',
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Any',
+    inLanguage: 'es-ES',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.pregunta,
+      acceptedAnswer: { '@type': 'Answer', text: f.respuesta },
+    })),
+  },
+];
 ---
 
 <Base
   title={`Calculadora de sueldo neto ${ejercicio}`}
-  description={`Calcula tu sueldo neto mensual a partir del bruto anual: cotizaciones a la Seguridad Social y retención de IRPF ${ejercicio} (algoritmo oficial de la AEAT).`}
+  description={`Calcula gratis tu sueldo neto ${ejercicio} a partir del bruto anual: Seguridad Social y retención de IRPF con el algoritmo oficial de la AEAT. En 12 o 14 pagas.`}
+  jsonLd={jsonLd}
 >
   <section class="hero">
     <span class="pill">Vigente desde el {vigencia}</span>
@@ -23,12 +113,12 @@ const vigencia = formatearFecha(obtenerParametros().vigencia.desde);
   <CalculadoraSueldo />
 
   <section class="section">
-    <h2>Cómo se calcula</h2>
+    <h2>Cómo se calcula el sueldo neto</h2>
     <div class="cards">
       <article class="card">
         <span class="num">01</span>
         <h3>Seguridad Social</h3>
-        <p>6,50 % de tu base (6,55 % si eres temporal), con las pagas extra prorrateadas y dentro de las bases mínima y máxima de {ejercicio}.</p>
+        <p>{tipoIndefinido} de tu base ({tipoTemporal} si eres temporal), con las pagas extra prorrateadas y dentro de las bases mínima y máxima de {ejercicio}.</p>
       </article>
       <article class="card">
         <span class="num">02</span>
@@ -40,6 +130,62 @@ const vigencia = formatearFecha(obtenerParametros().vigencia.desde);
         <h3>Lo que te llega</h3>
         <p>Bruto − cotizaciones − retención. La retención es un pago a cuenta: el IRPF definitivo se ajusta en la renta.</p>
       </article>
+    </div>
+  </section>
+
+  <section class="section prose">
+    <h2>Ejemplo: 30.000 € brutos al año</h2>
+    <p>
+      Persona soltera, sin hijos, de 35 años, con contrato indefinido y grupo de cotización 5. Así se pasa del
+      bruto al neto en {ejercicio}:
+    </p>
+    <table class="data">
+      <tbody>
+        <tr><th>Salario bruto anual</th><td>{eur(ejemplo.brutoAnual)}</td></tr>
+        <tr><th>Seguridad Social ({tipoIndefinido})</th><td>− {eur(ejemplo.cotizaciones.totalAnual)}</td></tr>
+        <tr><th>Retención de IRPF ({pct(ejemplo.retencion.tipo)})</th><td>− {eur(ejemplo.retencion.importe)}</td></tr>
+        <tr class="total"><th>Neto anual</th><td>{eur(ejemplo.netoAnual)}</td></tr>
+        <tr><th>Neto mensual en 12 pagas</th><td>{eur(ejemplo.netoMensual)}</td></tr>
+        <tr><th>Neto mensual en 14 pagas</th><td>{eur(ejemplo14.netoMensual)}</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section">
+    <h2>Tabla de sueldo neto {ejercicio} por salario bruto</h2>
+    <p class="prose">
+      Mismo supuesto: soltero/a, sin hijos, 35 años, contrato indefinido. Para tu caso concreto, usa la
+      calculadora de arriba.
+    </p>
+    <div class="table-scroll">
+      <table class="data data-wide">
+        <thead>
+          <tr><th>Bruto anual</th><th>Neto anual</th><th>Al mes (12 pagas)</th><th>Al mes (14 pagas)</th><th>IRPF</th></tr>
+        </thead>
+        <tbody>
+          {tabla.map((f) => (
+            <tr>
+              <th>{eur(f.bruto, 0)}{f.bruto === p.smi.anual && <span class="muted"> (SMI)</span>}</th>
+              <td>{eur(f.netoAnual)}</td>
+              <td>{eur(f.mes12)}</td>
+              <td>{eur(f.mes14)}</td>
+              <td>{pct(f.tipo)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq">
+      {faqs.map((f) => (
+        <details>
+          <summary>{f.pregunta}</summary>
+          <p>{f.respuesta}</p>
+        </details>
+      ))}
     </div>
   </section>
 </Base>

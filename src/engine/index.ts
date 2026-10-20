@@ -15,4 +15,5 @@ export {
   limiteExcluyente,
   descendientesComputables,
 } from './irpf';
+export type { DatosRetencion } from './irpf';
 export { calcularSueldoNeto, deduccionSmi } from './neto';

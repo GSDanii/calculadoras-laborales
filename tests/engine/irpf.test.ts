@@ -19,6 +19,7 @@ describe('escala de retención', () => {
     [0, 0],
     [5550, 1054.5],
     [12450, 2365.5],
+    [24000, 5365.5], // ejemplo del propio documento de la AEAT
     [26050, 5980.5],
     [300000, 125901.5],
     [400000, 172901.5],

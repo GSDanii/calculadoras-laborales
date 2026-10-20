@@ -1,0 +1,138 @@
+---
+/**
+ * Marcado de la calculadora de sueldo neto, sin estilos propios: cada página
+ * lo estiliza con sus clases globales. La lógica está en scripts/calculadora-sueldo.ts.
+ */
+import { EJERCICIO_ACTUAL } from '../engine';
+
+const ejercicio = EJERCICIO_ACTUAL;
+const grupos = [
+  [1, 'Ingenieros y licenciados'],
+  [2, 'Ingenieros técnicos, peritos y ayudantes titulados'],
+  [3, 'Jefes administrativos y de taller'],
+  [4, 'Ayudantes no titulados'],
+  [5, 'Oficiales administrativos'],
+  [6, 'Subalternos'],
+  [7, 'Auxiliares administrativos'],
+  [8, 'Oficiales de primera y segunda'],
+  [9, 'Oficiales de tercera y especialistas'],
+  [10, 'Peones'],
+  [11, 'Menores de 18 años'],
+] as const;
+---
+
+<div class="calc-layout">
+  <form id="calc" class="panel panel-form" novalidate>
+    <div class="field field-hero">
+      <label class="field-label" for="bruto">Salario bruto anual</label>
+      <div class="input-money">
+        <input id="bruto" name="bruto" class="input" type="number" inputmode="decimal" min="0" step="100" value="30000" required />
+        <span aria-hidden="true">€</span>
+      </div>
+    </div>
+
+    <div class="field-row">
+      <fieldset class="field">
+        <legend class="field-label">Pagas</legend>
+        <div class="segmented">
+          <label><input type="radio" name="pagas" value="12" checked /><span>12</span></label>
+          <label><input type="radio" name="pagas" value="14" /><span>14</span></label>
+        </div>
+      </fieldset>
+      <div class="field">
+        <label class="field-label" for="anio">Año de nacimiento</label>
+        <input id="anio" name="anio" class="input" type="number" inputmode="numeric" min="1900" max={ejercicio} value={ejercicio - 35} />
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="situacion">Situación familiar</label>
+      <select id="situacion" name="situacion" class="input">
+        <option value="3" selected>Soltero/a, o casado/a con cónyuge con ingresos &gt; 1.500 €</option>
+        <option value="2">Casado/a, cónyuge con ingresos ≤ 1.500 €</option>
+        <option value="1">Familia monoparental (hijos a cargo exclusivo)</option>
+      </select>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label class="field-label" for="contrato">Contrato</label>
+        <select id="contrato" name="contrato" class="input">
+          <option value="indefinido" selected>Indefinido</option>
+          <option value="temporal">Temporal ≥ 1 año</option>
+          <option value="temporalCorto">Temporal &lt; 1 año</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="field-label" for="grupo">Grupo de cotización</label>
+        <select id="grupo" name="grupo" class="input">
+          {grupos.map(([n, nombre]) => <option value={n} selected={n === 5}>{n}. {nombre}</option>)}
+        </select>
+      </div>
+    </div>
+
+    <fieldset class="field">
+      <legend class="field-label">Hijos menores de 25 años</legend>
+      <div id="hijos" class="hijos"></div>
+      <button type="button" id="addHijo" class="btn-secondary">+ Añadir hijo</button>
+    </fieldset>
+
+    <details class="more">
+      <summary>Más opciones</summary>
+      <div class="field">
+        <label class="field-label" for="discapacidad">Discapacidad</label>
+        <select id="discapacidad" name="discapacidad" class="input">
+          <option value="ninguna" selected>Sin discapacidad</option>
+          <option value="33a65">Entre el 33 % y el 65 %</option>
+          <option value="65">Igual o superior al 65 %</option>
+        </select>
+        <label class="check"><input type="checkbox" name="movilidadReducida" /> Movilidad reducida</label>
+      </div>
+      <label class="check"><input type="checkbox" name="movilidadGeografica" /> He aceptado un empleo que exige cambiar de municipio</label>
+      <label class="check"><input type="checkbox" name="ceuta" /> Resido y trabajo en Ceuta, Melilla o La Palma</label>
+      <label class="check"><input type="checkbox" name="prestamo" /> Pago un préstamo de vivienda habitual comprada antes de 2013</label>
+    </details>
+  </form>
+
+  <section class="panel panel-result" aria-live="polite">
+    <p class="result-label">Sueldo neto mensual</p>
+    <p class="result-big" id="netoMensual">—</p>
+    <p class="result-sub" id="pagasTexto"></p>
+
+    <div class="bar" role="img" aria-label="Reparto del bruto anual">
+      <span class="bar-neto" id="barNeto"></span>
+      <span class="bar-ss" id="barSs"></span>
+      <span class="bar-irpf" id="barIrpf"></span>
+    </div>
+    <p class="bar-caption">Te quedas con el <strong id="pctNeto">—</strong> de tu bruto</p>
+
+    <table class="breakdown">
+      <tbody>
+        <tr><th>Bruto anual</th><td id="rBruto"></td></tr>
+        <tr><th><i class="dot dot-ss"></i>Seguridad Social <span id="rTipoSs" class="muted"></span></th><td id="rSs"></td></tr>
+        <tr><th><i class="dot dot-irpf"></i>Retención IRPF <span id="rTipoIrpf" class="muted"></span></th><td id="rIrpf"></td></tr>
+        <tr class="total"><th><i class="dot dot-neto"></i>Neto anual</th><td id="rNeto"></td></tr>
+      </tbody>
+    </table>
+
+    <div id="smi" class="note" hidden></div>
+    <ul id="avisos" class="warn" hidden></ul>
+
+    <details class="more">
+      <summary>Ver el cálculo paso a paso</summary>
+      <table id="pasos" class="steps"><tbody></tbody></table>
+    </details>
+  </section>
+</div>
+
+<template id="hijoTpl">
+  <div class="hijo">
+    <label>Año de nacimiento <input class="input" type="number" inputmode="numeric" min="1990" max={ejercicio} value={ejercicio - 5} data-campo="anio" /></label>
+    <label class="check"><input type="checkbox" data-campo="compartido" /> Compartido con el otro progenitor</label>
+    <button type="button" class="btn-link" data-accion="quitar" aria-label="Quitar hijo">Quitar</button>
+  </div>
+</template>
+
+<script>
+  import '../scripts/calculadora-sueldo';
+</script>

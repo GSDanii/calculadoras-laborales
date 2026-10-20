@@ -6,42 +6,27 @@ import Base from '../layouts/Base.astro';
   title="Calculadoras laborales 2026"
   description="Calculadoras gratuitas de nómina: sueldo neto y retención de IRPF 2026."
 >
-  <h1>Calculadoras laborales 2026</h1>
-  <p class="lead">Herramientas gratuitas para entender tu nómina. Los cálculos se hacen en tu navegador.</p>
-  <ul class="tools">
-    <li>
-      <a href="/sueldo-neto/">
-        <strong>Calculadora de sueldo neto</strong>
-        <span>Del bruto anual al neto mensual: Seguridad Social y retención de IRPF.</span>
-      </a>
-    </li>
-  </ul>
-</Base>
+  <section class="hero">
+    <span class="pill">Tablas 2026</span>
+    <h1>Entiende tu nómina,<br /><span class="grad">sin letra pequeña.</span></h1>
+    <p class="lead">Calculadoras laborales gratuitas con la normativa de 2026. Los cálculos se hacen en tu navegador.</p>
+  </section>
 
-<style>
-  .lead {
-    color: var(--muted);
-  }
-  .tools {
-    list-style: none;
-    padding: 0;
-    display: grid;
-    gap: 12px;
-  }
-  .tools a {
-    display: block;
-    padding: 16px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    text-decoration: none;
-    color: var(--text);
-  }
-  .tools a:hover {
-    border-color: var(--accent);
-  }
-  .tools span {
-    display: block;
-    color: var(--muted);
-  }
-</style>
+  <section class="cards">
+    <a class="card" href="/sueldo-neto/">
+      <span class="num">Disponible</span>
+      <h3>Sueldo neto</h3>
+      <p>Del bruto anual al neto mensual: Seguridad Social y retención de IRPF.</p>
+    </a>
+    <div class="card card-soon">
+      <span class="num">Próximamente</span>
+      <h3>Retención de IRPF</h3>
+      <p>El tipo que te aplicará tu empresa, paso a paso.</p>
+    </div>
+    <div class="card card-soon">
+      <span class="num">Próximamente</span>
+      <h3>Finiquito</h3>
+      <p>Vacaciones, pagas extra e indemnización.</p>
+    </div>
+  </section>
+</Base>

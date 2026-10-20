@@ -123,6 +123,7 @@ a {
   font-size: 13px;
   font-weight: 600;
   color: var(--a2);
+  white-space: nowrap;
 }
 h1 {
   margin: 18px 0 14px;

@@ -1,15 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
+import { EJERCICIO_ACTUAL, formatearFecha, obtenerParametros } from '../engine';
+
+const ejercicio = EJERCICIO_ACTUAL;
+const vigencia = formatearFecha(obtenerParametros().vigencia.desde);
 ---
 
 <Base
-  title="Calculadoras laborales 2026"
-  description="Calculadoras gratuitas de nómina: sueldo neto y retención de IRPF 2026."
+  title={`Calculadoras laborales ${ejercicio}`}
+  description={`Calculadoras gratuitas de nómina: sueldo neto y retención de IRPF ${ejercicio}.`}
 >
   <section class="hero">
-    <span class="pill">Tablas 2026</span>
+    <span class="pill">Vigente desde el {vigencia}</span>
     <h1>Entiende tu nómina,<br /><span class="grad">sin letra pequeña.</span></h1>
-    <p class="lead">Calculadoras laborales gratuitas con la normativa de 2026. Los cálculos se hacen en tu navegador.</p>
+    <p class="lead">Calculadoras laborales gratuitas con la normativa de {ejercicio}. Los cálculos se hacen en tu navegador.</p>
   </section>
 
   <section class="cards">

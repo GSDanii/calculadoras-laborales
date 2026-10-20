@@ -1,6 +1,7 @@
 ---
 import '@fontsource-variable/plus-jakarta-sans';
 import '../styles/global.css';
+import { EJERCICIO_ACTUAL } from '../engine';
 
 interface Props {
   title: string;
@@ -37,8 +38,9 @@ const ruta = Astro.url.pathname;
       <slot />
     </main>
     <footer class="foot wrap">
-      Cálculos orientativos para territorio común (excluye País Vasco y Navarra) según la normativa de 2026.
-      No sustituyen el asesoramiento profesional.
+      Cálculos orientativos para territorio común (excluye País Vasco y Navarra) según la normativa de {EJERCICIO_ACTUAL}.
+      No sustituyen el asesoramiento profesional. Web independiente, sin relación con la Agencia Tributaria
+      ni con la Seguridad Social.
     </footer>
   </body>
 </html>

@@ -1,9 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import CalculadoraSueldo from '../components/CalculadoraSueldo.astro';
-import { EJERCICIO_ACTUAL } from '../engine';
+import { EJERCICIO_ACTUAL, formatearFecha, obtenerParametros } from '../engine';
 
 const ejercicio = EJERCICIO_ACTUAL;
+const vigencia = formatearFecha(obtenerParametros().vigencia.desde);
 ---
 
 <Base
@@ -11,9 +12,12 @@ const ejercicio = EJERCICIO_ACTUAL;
   description={`Calcula tu sueldo neto mensual a partir del bruto anual: cotizaciones a la Seguridad Social y retención de IRPF ${ejercicio} (algoritmo oficial de la AEAT).`}
 >
   <section class="hero">
-    <span class="pill">Tablas {ejercicio}</span>
-    <h1>Tu sueldo neto,<br /><span class="grad">al céntimo.</span></h1>
-    <p class="lead">Mete tu bruto y mira cómo se reparte en tiempo real. Mismo algoritmo que usa tu empresa.</p>
+    <span class="pill">Vigente desde el {vigencia}</span>
+    <h1>Calculadora de<br /><span class="grad">sueldo neto {ejercicio}</span></h1>
+    <p class="lead">
+      Gratis y sin registro. Introduce tu salario bruto y descubre al momento cuánto cobrarás cada mes, con
+      el algoritmo oficial de retenciones de la Agencia Tributaria.
+    </p>
   </section>
 
   <CalculadoraSueldo />

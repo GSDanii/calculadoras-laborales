@@ -1,0 +1,182 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import CalculadoraSueldo from '../../components/CalculadoraSueldo.astro';
+import {
+  EJERCICIO_ACTUAL,
+  calcularSueldoNeto,
+  formatearFecha,
+  obtenerParametros,
+  tipoTrabajador,
+  type DatosTrabajador,
+} from '../../engine';
+import { eur, pct } from '../../lib/formato';
+import { rutaSalario, salariosPorPagina, vecinos } from '../../lib/salarios';
+
+export const getStaticPaths = (() =>
+  salariosPorPagina().map((bruto) => ({
+    params: { salario: `${bruto}-euros` },
+    props: { bruto },
+  }))) satisfies GetStaticPaths;
+
+const { bruto } = Astro.props;
+
+const ejercicio = EJERCICIO_ACTUAL;
+const p = obtenerParametros();
+const vigencia = formatearFecha(p.vigencia.desde);
+
+// Todas las cifras de la página salen del motor, para que se actualicen con cada ejercicio.
+const supuesto = {
+  anioNacimiento: ejercicio - 35,
+  situacionFamiliar: 3,
+  modalidadContrato: 'indefinido',
+  grupoCotizacion: 5,
+} as const satisfies Omit<DatosTrabajador, 'brutoAnual'>;
+
+const base = calcularSueldoNeto({ brutoAnual: bruto, ...supuesto });
+const base14 = calcularSueldoNeto({ brutoAnual: bruto, ...supuesto, pagas: 14 });
+const tipoSs = pct(tipoTrabajador(p, 'indefinido') * 100);
+const ssMensual = base.cotizaciones.totalAnual / 12;
+const bajoSmi = bruto < p.smi.anual;
+
+const variantes: { situacion: string; datos: Omit<DatosTrabajador, 'brutoAnual'> }[] = [
+  { situacion: 'Soltero/a sin hijos', datos: supuesto },
+  { situacion: 'Con 1 hijo', datos: { ...supuesto, descendientes: [{ anioNacimiento: ejercicio - 5 }] } },
+  {
+    situacion: 'Con 2 hijos',
+    datos: { ...supuesto, descendientes: [{ anioNacimiento: ejercicio - 5 }, { anioNacimiento: ejercicio - 8 }] },
+  },
+  { situacion: 'Casado/a, cónyuge sin ingresos, sin hijos', datos: { ...supuesto, situacionFamiliar: 2 } },
+  { situacion: 'Contrato temporal', datos: { ...supuesto, modalidadContrato: 'temporal' } },
+  { situacion: 'Mayor de 65 años', datos: { ...supuesto, anioNacimiento: ejercicio - 66 } },
+];
+const tabla = variantes.map(({ situacion, datos }) => {
+  const r = calcularSueldoNeto({ brutoAnual: bruto, ...datos });
+  return { situacion, tipo: r.retencion.tipo, mes12: r.netoMensual };
+});
+
+const brutoTxt = eur(bruto, 0);
+const faqs: { pregunta: string; respuesta: string }[] = [
+  {
+    pregunta: `¿Cuánto es ${brutoTxt} brutos al mes?`,
+    respuesta: `${brutoTxt} brutos al año son ${eur(bruto / 12)} brutos al mes en 12 pagas o ${eur(bruto / 14)} en 14 pagas. En neto, para una persona soltera y sin hijos, son ${eur(base.netoMensual)} al mes en 12 pagas o ${eur(base14.netoMensual)} en 14 pagas.`,
+  },
+  {
+    pregunta: `¿Cuánto IRPF se paga con ${brutoTxt} brutos?`,
+    respuesta: `Con ${brutoTxt} brutos al año, para una persona soltera y sin hijos, la retención de IRPF es del ${pct(base.retencion.tipo)}, es decir, ${eur(base.retencion.importe)} al año. La retención es un pago a cuenta: el IRPF definitivo se ajusta en la declaración de la renta.`,
+  },
+  {
+    pregunta: `¿Cuánto se paga a la Seguridad Social con ${brutoTxt} brutos?`,
+    respuesta: `El trabajador paga ${eur(base.cotizaciones.totalAnual)} al año a la Seguridad Social (${eur(ssMensual)} al mes), un ${tipoSs} de su base de cotización con contrato indefinido.`,
+  },
+];
+
+const url = `https://nominalab.es${rutaSalario(bruto)}`;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://nominalab.es/' },
+      { '@type': 'ListItem', position: 2, name: 'Calculadora de sueldo neto', item: 'https://nominalab.es/sueldo-neto/' },
+      { '@type': 'ListItem', position: 3, name: `${brutoTxt} brutos`, item: url },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.pregunta,
+      acceptedAnswer: { '@type': 'Answer', text: f.respuesta },
+    })),
+  },
+];
+
+const { anterior, siguiente } = vecinos(bruto, salariosPorPagina());
+---
+
+<Base
+  title={`${brutoTxt} brutos son ${eur(base.netoMensual)} netos al mes (${ejercicio})`}
+  description={`Sueldo neto de ${brutoTxt} brutos al año en ${ejercicio}: ${eur(base.netoMensual)} al mes en 12 pagas o ${eur(base14.netoMensual)} en 14. Desglose de IRPF y Seguridad Social y calculadora gratuita.`}
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <span class="pill">Vigente desde el {vigencia}</span>
+    <h1>Sueldo neto de <span class="grad">{brutoTxt} brutos</span> al año en {ejercicio}</h1>
+    <p class="lead">
+      Son {eur(base.netoMensual)} netos al mes en 12 pagas o {eur(base14.netoMensual)} en 14 pagas, para una
+      persona soltera, sin hijos y con contrato indefinido.
+    </p>
+  </section>
+
+  {bajoSmi && (
+    <div class="note">
+      A jornada completa no se puede cobrar menos que el salario mínimo interprofesional ({eur(p.smi.anual, 0)}
+      al año en {ejercicio}). El cálculo supone jornada completa; es lo habitual cuando este bruto corresponde
+      a una jornada parcial.
+    </div>
+  )}
+
+  <section class="section prose">
+    <h2>Del bruto al neto</h2>
+    <p>
+      Persona soltera, sin hijos, de 35 años, con contrato indefinido y grupo de cotización 5. Así se pasa
+      del bruto al neto en {ejercicio}:
+    </p>
+    <table class="data">
+      <tbody>
+        <tr><th>Salario bruto anual</th><td>{eur(base.brutoAnual)}</td></tr>
+        <tr><th>Seguridad Social ({tipoSs})</th><td>− {eur(base.cotizaciones.totalAnual)}</td></tr>
+        <tr><th>Retención de IRPF ({pct(base.retencion.tipo)})</th><td>− {eur(base.retencion.importe)}</td></tr>
+        <tr class="total"><th>Neto anual</th><td>{eur(base.netoAnual)}</td></tr>
+        <tr><th>Neto mensual en 12 pagas</th><td>{eur(base.netoMensual)}</td></tr>
+        <tr><th>Neto mensual en 14 pagas</th><td>{eur(base14.netoMensual)}</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section">
+    <h2>Según tu situación</h2>
+    <p class="prose">El mismo bruto cambia de neto según tu situación familiar, tus hijos, tu edad y tu contrato.</p>
+    <div class="table-scroll">
+      <table class="data data-wide">
+        <thead>
+          <tr><th>Situación</th><th>IRPF</th><th>Neto al mes (12 pagas)</th></tr>
+        </thead>
+        <tbody>
+          {tabla.map((f) => (
+            <tr>
+              <th>{f.situacion}</th>
+              <td>{pct(f.tipo)}</td>
+              <td>{eur(f.mes12)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Calcula tu caso</h2>
+    <CalculadoraSueldo brutoInicial={bruto} />
+  </section>
+
+  <section class="section">
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq">
+      {faqs.map((f) => (
+        <details>
+          <summary>{f.pregunta}</summary>
+          <p>{f.respuesta}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <nav class="section nav-salarios" aria-label="Otros salarios">
+    {anterior !== undefined && <a href={rutaSalario(anterior)} rel="prev">← Sueldo neto de {eur(anterior, 0)} brutos</a>}
+    {siguiente !== undefined && <a href={rutaSalario(siguiente)} rel="next">Sueldo neto de {eur(siguiente, 0)} brutos →</a>}
+    <a class="nav-centro" href="/sueldo-neto/">Calculadora de sueldo neto</a>
+  </nav>
+</Base>

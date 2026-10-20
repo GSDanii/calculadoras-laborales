@@ -614,3 +614,37 @@ a.card:hover {
   margin: 0;
   color: var(--text-2);
 }
+
+/* ---------- Páginas por salario: enlaces en cuadrícula y navegación ---------- */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.chips a {
+  display: inline-block;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--a2);
+  white-space: nowrap;
+}
+.nav-salarios {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: 24px;
+}
+.nav-salarios a {
+  font-weight: 600;
+  color: var(--a2);
+}
+.nav-salarios .nav-centro {
+  flex-basis: 100%;
+}

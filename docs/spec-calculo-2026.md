@@ -212,8 +212,13 @@ Bruto anual 30.000 €, indefinido, situación 3, sin hijos, 35 años, grupo 5.
 | Neto mensual en 12 pagas    | 1.927,00   |
 | Neto mensual en 14 pagas    | 1.651,71   |
 
-Pendiente: contrastar más casos (hijos, < 35.200 € con límite del 43 %, SMI,
-base máxima) con el servicio oficial de la AEAT antes de publicar.
+Contrastado el 20-10-2026 con el Servicio de Cálculo de Retenciones de la AEAT
+(versión a partir del 10-09-2026): 13 casos idénticos en base, mínimo, tipo e
+importe (hijos, SMI y límite del 43 %, contrato inferior a un año, discapacidad,
+movilidad, préstamo de vivienda, situación 1 y 120.000 €). Ver
+`tests/engine/aeat-simulador.test.ts`. Pendiente: situación 2 (el simulador pide
+el NIF del cónyuge). Las cotizaciones a la Seguridad Social no se validan ahí: el
+simulador las recibe como dato.
 
 ## 4. Fuera de alcance de la v1
 

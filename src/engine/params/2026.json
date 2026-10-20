@@ -1,5 +1,9 @@
 {
   "ejercicio": 2026,
+  "vigencia": {
+    "desde": "2026-09-10",
+    "nota": "Algoritmo de retenciones a partir del 10 de septiembre de 2026 (RDL 23/2026: La Palma). La versión del 1 de enero al 9 de septiembre no está modelada."
+  },
   "fuentes": {
     "seguridadSocial": "Orden PJC/297/2026, de 30 de marzo",
     "smi": "RD 126/2026",

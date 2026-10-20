@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { formatearFecha } from '../engine';
-import { REVISION_LEGAL, TITULAR, pendiente } from '../lib/titular';
+import { REVISION_LEGAL, TITULAR } from '../lib/titular';
 ---
 
 <Base title="Aviso legal" description={`Aviso legal y condiciones de uso de ${TITULAR.sitio}.`} indexable={false}>
@@ -16,9 +16,9 @@ import { REVISION_LEGAL, TITULAR, pendiente } from '../lib/titular';
     </p>
     <ul>
       <li><strong>Titular:</strong> {TITULAR.nombre}</li>
-      <li><strong>NIF:</strong> {pendiente(TITULAR.nif)}</li>
-      <li><strong>Domicilio:</strong> {pendiente(TITULAR.domicilio)}</li>
-      <li><strong>Correo electrónico:</strong> {pendiente(TITULAR.email)}</li>
+      {TITULAR.nif && <li><strong>NIF:</strong> {TITULAR.nif}</li>}
+      {TITULAR.domicilio && <li><strong>Domicilio:</strong> {TITULAR.domicilio}</li>}
+      <li><strong>Correo electrónico:</strong> <a href={`mailto:${TITULAR.email}`}>{TITULAR.email}</a></li>
     </ul>
 
     <h2>Objeto</h2>

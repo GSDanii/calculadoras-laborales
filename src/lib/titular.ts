@@ -6,13 +6,13 @@
  * correos como domicilio) justo antes de activar la publicidad, sin subirlos al repo.
  */
 export const TITULAR = {
-  nombre: 'Daniel González Sierra',
+  nombre: 'Daniel González',
   /** NIF del titular. */
   nif: '',
   /** Domicilio postal (puede ser un apartado de correos). */
   domicilio: '',
   /** Correo de contacto público (Cloudflare Email Routing lo reenvía al buzón personal). */
-  email: 'hola@nominalab.es',
+  email: 'info@nominalab.es',
   sitio: 'nominalab.es',
 } as const;
 

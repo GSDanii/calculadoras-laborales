@@ -1,0 +1,9 @@
+{
+  // Despliegue en Cloudflare Workers como sitio estático (sin código de servidor).
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "calculadoras-laborales",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}

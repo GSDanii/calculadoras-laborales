@@ -77,6 +77,9 @@ a {
   font-size: 1.1rem;
   letter-spacing: -0.02em;
 }
+.brand-accent {
+  color: var(--a2);
+}
 .brand-mark {
   flex: none;
   width: 26px;

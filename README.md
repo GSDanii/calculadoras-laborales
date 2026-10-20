@@ -1,4 +1,4 @@
-# calculadoras-laborales
+# nominalab
 
 Personal project: free Spanish payroll tools (net salary and IRPF withholding
 calculators), monetized with ads. Provisional name.

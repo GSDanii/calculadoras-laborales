@@ -9,6 +9,9 @@ interface Props {
 }
 const { title, description } = Astro.props;
 
+const MARCA = 'nominalab';
+const tituloCompleto = `${title} · ${MARCA}`;
+
 // Solo páginas que existen: los enlaces vacíos perjudican al SEO.
 const menu = [{ href: '/sueldo-neto/', label: 'Sueldo neto' }];
 const ruta = Astro.url.pathname;
@@ -22,12 +25,12 @@ const ruta = Astro.url.pathname;
     <meta name="description" content={description} />
     <meta name="theme-color" content="#090b10" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>{title}</title>
+    <title>{tituloCompleto}</title>
   </head>
   <body>
     <div class="glow" aria-hidden="true"></div>
     <header class="top wrap">
-      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Calculadoras laborales</a>
+      <a class="brand" href="/" aria-label="nominalab, inicio"><span class="brand-mark" aria-hidden="true"></span><span>nomina<span class="brand-accent">lab</span></span></a>
       <nav class="menu" aria-label="Calculadoras">
         {menu.map((m) => (
           <a href={m.href} aria-current={ruta.startsWith(m.href) ? 'page' : undefined}>{m.label}</a>
@@ -39,8 +42,8 @@ const ruta = Astro.url.pathname;
     </main>
     <footer class="foot wrap">
       Cálculos orientativos para territorio común (excluye País Vasco y Navarra) según la normativa de {EJERCICIO_ACTUAL}.
-      No sustituyen el asesoramiento profesional. Web independiente, sin relación con la Agencia Tributaria
-      ni con la Seguridad Social.
+      No sustituyen el asesoramiento profesional. {MARCA} es una web independiente, sin relación con la
+      Agencia Tributaria ni con la Seguridad Social.
     </footer>
   </body>
 </html>

@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import { TITULAR } from '../lib/titular';
+---
+
+<Base title="Contacto" description={`Cómo contactar con ${TITULAR.sitio}.`}>
+  <article class="section prose legal">
+    <h1>Contacto</h1>
+
+    <p>
+      Puedes escribirnos a <a href={`mailto:${TITULAR.email}`}><strong>{TITULAR.email}</strong></a> para:
+    </p>
+    <ul>
+      <li>Avisarnos de un error en un cálculo o en un texto.</li>
+      <li>Proponer mejoras o nuevas calculadoras.</li>
+      <li>Cualquier consulta sobre la web, la privacidad o tus datos.</li>
+    </ul>
+
+    <p>
+      Si nos avisas de un error en un cálculo, ayuda mucho que nos digas qué datos introdujiste y qué resultado
+      esperabas.
+    </p>
+
+    <h2>Lo que no podemos hacer</h2>
+    <p>
+      No ofrecemos asesoramiento fiscal ni laboral personalizado ni revisamos nóminas concretas. Para eso,
+      consulta con un gestor, un asesor laboral o tu empresa. Para información oficial, acude a la <a href="https://sede.agenciatributaria.gob.es" rel="noopener">Agencia Tributaria</a> o a la <a href="https://www.seg-social.es" rel="noopener">Seguridad Social</a>.
+    </p>
+  </article>
+</Base>

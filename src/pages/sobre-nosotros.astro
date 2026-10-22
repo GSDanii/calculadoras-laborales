@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import { EJERCICIO_ACTUAL, formatearFecha, obtenerParametros } from '../engine';
+import { TITULAR } from '../lib/titular';
+
+const ejercicio = EJERCICIO_ACTUAL;
+const p = obtenerParametros();
+const vigencia = formatearFecha(p.vigencia.desde);
+---
+
+<Base
+  title="Sobre nosotros"
+  description={`Qué es ${TITULAR.sitio}, cómo se hacen los cálculos y de dónde salen los datos.`}
+>
+  <article class="section prose legal">
+    <h1>Sobre nosotros</h1>
+
+    <p>
+      {TITULAR.sitio} es un proyecto independiente de calculadoras laborales gratuitas. Queremos que cualquiera
+      pueda entender su nómina: cuánto cobra de verdad, qué se le descuenta y por qué, sin registros ni letra
+      pequeña.
+    </p>
+
+    <h2>Cómo se hacen los cálculos</h2>
+    <ul>
+      <li>
+        <strong>Retención de IRPF:</strong> aplicamos el algoritmo oficial que publica la Agencia Tributaria
+        para calcular el tipo de retención de los rendimientos del trabajo. Hemos contrastado los resultados
+        con el simulador oficial de retenciones de la AEAT en distintos casos (con y sin hijos, salario mínimo,
+        contratos temporales, salarios altos…).
+      </li>
+      <li>
+        <strong>Seguridad Social:</strong> usamos los tipos de cotización y las bases mínimas y máximas de
+        {ejercicio} publicados en el BOE.
+      </li>
+      <li>
+        <strong>En tu navegador:</strong> los cálculos se hacen en tu dispositivo. Los datos que introduces no se
+        envían a ningún servidor.
+      </li>
+    </ul>
+
+    <h2>Datos actualizados</h2>
+    <p>
+      Las tablas que usamos están vigentes desde el {vigencia}. Cuando cambia la normativa (salario mínimo,
+      bases de cotización, algoritmo de retenciones), actualizamos los parámetros y volvemos a comprobar los
+      resultados antes de publicarlos.
+    </p>
+
+    <h2>Lo que no somos</h2>
+    <p>
+      No somos un organismo público ni tenemos relación con la Agencia Tributaria o la Seguridad Social. Los
+      resultados son orientativos y no sustituyen el asesoramiento de un profesional: tu nómina real puede
+      variar por regularizaciones, conceptos exentos, convenios u otras circunstancias que la calculadora no
+      recoge.
+    </p>
+
+    <h2>¿Has visto un error?</h2>
+    <p>
+      Si un resultado no te cuadra o echas en falta algo, <a href="/contacto/">escríbenos</a>. Revisamos cada
+      aviso.
+    </p>
+  </article>
+</Base>

@@ -27,6 +27,11 @@ const sitioWeb = {
   inLanguage: 'es-ES',
 };
 
+// Cloudflare Web Analytics: sin cookies ni datos personales. El token es público por diseño.
+// Solo en builds de producción, para no contar las visitas desde el servidor local.
+const TOKEN_ANALITICA = '2bc346ccf67d421b80e20c256c78600f';
+const conAnalitica = import.meta.env.PROD;
+
 // Solo páginas que existen: los enlaces vacíos perjudican al SEO.
 const menu = [{ href: '/sueldo-neto/', label: 'Sueldo neto' }];
 const ruta = Astro.url.pathname;
@@ -71,10 +76,45 @@ const ruta = Astro.url.pathname;
     <main class="wrap">
       <slot />
     </main>
-    <footer class="foot wrap">
-      Cálculos orientativos para territorio común (excluye País Vasco y Navarra) según la normativa de {EJERCICIO_ACTUAL}.
-      No sustituyen el asesoramiento profesional. {MARCA} es una web independiente, sin relación con la
-      Agencia Tributaria ni con la Seguridad Social.
+    <footer class="foot">
+      <div class="wrap foot-grid">
+        <div class="foot-brand">
+          <a class="brand" href="/" aria-label="nominalab, inicio"><span class="brand-mark" aria-hidden="true"></span><span>nomina<span class="brand-accent">lab</span></span></a>
+          <p>Calculadoras laborales gratuitas para entender tu nómina, con la normativa de {EJERCICIO_ACTUAL}.</p>
+        </div>
+        <nav class="foot-col" aria-label="Calculadoras">
+          <h2>Calculadoras</h2>
+          {menu.map((m) => <a href={m.href}>{m.label}</a>)}
+        </nav>
+        <nav class="foot-col" aria-label="nominalab">
+          <h2>nominalab</h2>
+          <a href="/">Inicio</a>
+          <a href="/sobre-nosotros/">Sobre nosotros</a>
+          <a href="/contacto/">Contacto</a>
+        </nav>
+        <nav class="foot-col" aria-label="Información legal">
+          <h2>Legal</h2>
+          <a href="/aviso-legal/">Aviso legal</a>
+          <a href="/privacidad/">Privacidad</a>
+          <a href="/cookies/">Cookies</a>
+        </nav>
+      </div>
+      <div class="wrap foot-legal">
+        <p>
+          Cálculos orientativos para territorio común (excluye País Vasco y Navarra). No sustituyen el
+          asesoramiento profesional. {MARCA} es una web independiente, sin relación con la Agencia Tributaria
+          ni con la Seguridad Social.
+        </p>
+        <p>© {new Date().getFullYear()} {MARCA}</p>
+      </div>
     </footer>
+    {conAnalitica && (
+      <script
+        is:inline
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: TOKEN_ANALITICA })}
+      ></script>
+    )}
   </body>
 </html>

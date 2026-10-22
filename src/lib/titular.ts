@@ -6,7 +6,7 @@
  * correos como domicilio) justo antes de activar la publicidad, sin subirlos al repo.
  */
 export const TITULAR = {
-  nombre: 'Daniel González',
+  nombre: 'Daniel',
   /** NIF del titular. */
   nif: '',
   /** Domicilio postal (puede ser un apartado de correos). */

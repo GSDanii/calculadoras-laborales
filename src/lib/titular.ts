@@ -1,9 +1,6 @@
 /**
  * Datos del titular de la web para el aviso legal (art. 10 LSSI) y la política de privacidad (RGPD).
  * Las páginas legales solo muestran los campos rellenos.
- *
- * NIF y domicilio se dejan vacíos mientras la web no tenga anuncios: completarlos (con un apartado de
- * correos como domicilio) justo antes de activar la publicidad, sin subirlos al repo.
  */
 export const TITULAR = {
   nombre: 'Daniel',

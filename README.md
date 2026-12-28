@@ -1,50 +1,88 @@
 # nominalab
 
-Personal project: free Spanish payroll tools (net salary and IRPF withholding
-calculators), monetized with ads. Provisional name.
+Free calculator of net salary and income tax withholding (IRPF) for employees in Spain.
 
-## Decisions
+**[nominalab.es](https://nominalab.es)** · [Net salary calculator](https://nominalab.es/sueldo-neto/)
 
-- Single site, one page per tool, shared calculation engine.
-- Static site (Astro + TypeScript); calculations run client-side.
-- Hosting: Cloudflare Pages/Workers (free plan allows commercial use).
-- Tax/contribution parameters versioned per year in JSON.
-- v1 scope: common territory only (no Basque Country / Navarre).
+Spanish payslips depend on contribution bases, family situation, disability, type of contract and a
+withholding algorithm published by the tax agency (AEAT). This project implements those rules in a
+calculation engine of its own and shows the result step by step.
 
-## Docs
+## Highlights
 
-- [docs/spec-calculo-2026.md](docs/spec-calculo-2026.md): calculation spec for 2026 (Social Security + AEAT withholding algorithm).
+- **Checked against the official source.** 13 cases compare the withholding with the results of the
+  AEAT simulator, to the cent.
+- **Pure calculation engine.** TypeScript with no dependencies on Astro or the DOM, so it runs in the
+  browser, in Node and in the tests.
+- **Rules as data.** Rates, brackets and limits live in versioned JSON files with the date they take
+  effect. A mid-year change is a new file.
+- **Private by design.** Calculations run in the browser: what you type in the calculator is never sent.
+- **Static site.** 52 salary pages are generated at build time with the same engine.
+
+## Stack
+
+TypeScript · Astro · Vitest · Cloudflare Workers
+
+## How it works
+
+```ts
+import { calcularSueldoNeto } from './src/engine';
+
+const result = calcularSueldoNeto({
+  brutoAnual: 30000,
+  modalidadContrato: 'indefinido',
+  situacionFamiliar: 3,
+  anioNacimiento: 1991,
+});
+
+result.cotizaciones.totalAnual; // 1950
+result.retencion.tipo; // 16.42
+result.netoMensual; // 1927
+```
+
+```text
+src/
+  engine/       # contributions, withholding, net salary and rounding
+    params/     # one JSON file per version of the rules
+  components/   # calculator form and results
+  scripts/      # client-side logic of the calculator
+  pages/        # site pages; years and dates come from the parameters
+tests/          # engine, reference case and AEAT cases
+docs/           # calculation specification, with its legal sources
+```
+
+Names in the code are in Spanish because they are the terms used by the law and the AEAT algorithm.
+
+### Decisions
+
+| Decision | Why |
+| -------- | --- |
+| Static site, no server | Nothing to maintain, and no salary data to store or protect |
+| Engine separate from the UI | It can be tested on its own and reused in other calculators |
+| Written specification before the code | Each formula can be traced to its [source](docs/spec-calculo-2026.md) |
+| Rounding in its own module | The AEAT algorithm rounds and truncates at specific steps, and floating point breaks it |
+
+## Scope
+
+It covers employees under the general Social Security scheme, except in the Basque Country and Navarre,
+which have their own tax tables. It calculates the withholding on the payslip, not the final tax return.
+Results are for guidance only.
 
 ## Development
 
-Requires Node ≥ 22.22 (`.nvmrc` pins 24.18.0: run `nvm use`).
+Requires Node 22.22 or later (`.nvmrc` pins the version used).
 
 ```sh
 npm install
 npm run dev     # http://localhost:4321
-npm test        # engine tests (Vitest)
-npm run build   # astro check + static build into dist/
+npm test        # 89 tests
+npm run build   # type check and static build into dist/
 ```
-
-## Structure
-
-- `src/engine/`: calculation engine, pure TypeScript with no Astro/DOM dependencies.
-  - `params/*.json`: one file per parameter version (Social Security, IRPF withholding, SMI), each with
-    its `ejercicio` and `vigencia.desde` (date it takes effect).
-  - `parametros.ts`: version registry. `obtenerParametros(year?, date?)` returns the latest version of a
-    year, or the one in force on a given date. `EJERCICIO_ACTUAL` is the latest year available.
-  - `seguridad-social.ts`, `irpf.ts` (AEAT algorithm, steps 1-9), `neto.ts` (entry point `calcularSueldoNeto`).
-- `src/components/CalculadoraSueldo.astro` + `src/scripts/calculadora-sueldo.ts`: calculator UI and client logic.
-- `src/pages/`: pages. Years and validity dates in texts come from the parameters, never hardcoded.
-- `tests/engine/`: engine tests, including the 30,000 € reference case, cases checked against the
-  official AEAT simulator (`aeat-simulador.test.ts`) and consistency checks run on every params file
-  (`parametros.test.ts`).
 
 ## Tax year changeover
 
-URLs never contain the year (`/sueldo-neto/`), so rankings carry over. Until the new year's rules are
-published, the site keeps showing the rules in force and says since when ("Tablas vigentes desde…").
-Don't announce a year whose tables we don't have.
+URLs never contain the year (`/sueldo-neto/`), so links keep working. Until the new rules are published,
+the site shows the ones in force and says since when ("Tablas vigentes desde…").
 
 What to watch (dates vary; they are often published weeks or months into the year):
 
@@ -68,3 +106,7 @@ Steps:
    year. Keep the old year's tests.
 7. `npm test` (the consistency checks catch most typos) and `npm run build`.
 8. Merge to `main` once the simulator cases match.
+
+## License
+
+No license is granted. The code is published to be read, not to be reused.
